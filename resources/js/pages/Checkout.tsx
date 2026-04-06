@@ -433,7 +433,7 @@ const validate = () => {
 
       {/* BUTTON */}
       <button
-        onClick={() => window.location.href = "/shop"}
+        onClick={() => window.location.href = "/"}
         className="w-full mt-6 bg-black text-white py-2 rounded"
       >
         Back to Shop

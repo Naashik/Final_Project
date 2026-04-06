@@ -144,37 +144,53 @@ export default function Shop({ products = [] }) {
 
 
       {/* PRODUCTS */}
-      <section className="max-w-7xl mx-auto mt-12 px-6">
-        <h2 className="text-2xl font-semibold mb-6">Featured Foods</h2>
+    {/* PRODUCTS */}
+<section className="max-w-7xl mx-auto mt-12 px-6">
+  <h2 className="text-2xl font-semibold mb-6">Featured Foods</h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
-            <div
-              key={item}
-              className="bg-white rounded-2xl shadow p-4 hover:shadow-lg transition"
-            >
-              <img src="/food.jpg" className="rounded-xl mb-3" />
+  <div className="grid md:grid-cols-3 gap-6">
+    {products.length === 0 && (
+      <p>No products available</p>
+    )}
 
-              <h3 className="font-semibold text-lg">Delicious Meal</h3>
-              <p className="mb-2">Rs. 200</p>
+    {products.map((item) => (
+      <div
+        key={item.id}
+        className="bg-white rounded-2xl shadow p-4 hover:shadow-lg transition"
+      >
+        {/* IMAGE */}
+        <img
+          src={`/storage/${item.image}`}
+          className="rounded-xl mb-3 w-full h-40 object-cover"
+        />
 
-              <button
-                onClick={() =>
-                  addToCart({
-                    id: item,
-                    name: "Delicious Meal",
-                    price: 200,
-                    image: "/food.jpg",
-                  })
-                }
-                className="w-full bg-black text-white py-2 rounded-full"
-              >
-                Add to Cart
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* NAME */}
+        <h3 className="font-semibold text-lg">{item.name}</h3>
+
+        {/* DESCRIPTION */}
+        <p className="text-sm mb-2">{item.description}</p>
+
+        {/* PRICE */}
+        <p className="mb-2 font-semibold">Rs. {item.price}</p>
+
+        {/* ADD TO CART */}
+        <button
+          onClick={() =>
+            addToCart({
+              id: item.id,
+              name: item.name,
+              price: item.price,
+              image: `/storage/${item.image}`,
+            })
+          }
+          className="w-full bg-black text-white py-2 rounded-full"
+        >
+          Add to Cart
+        </button>
+      </div>
+    ))}
+  </div>
+</section>
 
 
       {/* CART SIDEBAR */}

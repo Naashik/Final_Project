@@ -8,20 +8,21 @@ use Inertia\Inertia;
 
 class ProductController extends Controller
 {
-public function index()
-{
-    return Inertia::render('Products', [
-        'products' => Product::latest()->get(),
-    ]);
-}
+    // 👉 SHOW PRODUCTS PAGE
+    public function index()
+    {
+        return Inertia::render('Products', [
+            'products' => Product::latest()->get()
+        ]);
+    }
 
-
+    // 👉 STORE PRODUCT
     public function store(Request $request)
     {
         // ✅ VALIDATION
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
+        $validated = $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
             'price' => 'required|numeric',
             'image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
@@ -31,15 +32,12 @@ public function index()
 
         // ✅ SAVE TO DATABASE
         Product::create([
-            'name' => $request->name,
-            'description' => $request->description,
-            'price' => $request->price,
+            'name' => $validated['name'],
+            'description' => $validated['description'],
+            'price' => $validated['price'],
             'image' => $path,
         ]);
 
-        
-
-        // ✅ RETURN BACK
         return redirect()->back()->with('success', 'Product added successfully');
     }
 }
