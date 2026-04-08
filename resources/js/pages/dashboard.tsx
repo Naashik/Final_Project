@@ -1,36 +1,146 @@
 import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import { dashboard } from '@/routes';
+import { useMemo } from 'react';
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    Tooltip,
+    ResponsiveContainer,
+} from 'recharts';
 
-export default function Dashboard() {
+type Props = {
+    orders?: any[];
+    products?: any[];
+};
+
+export default function Dashboard({ orders = [], products = [] }: Props) {
+
+    const stats = useMemo(() => {
+
+        const totalOrders = orders.length;
+        const totalProducts = products.length;
+
+        const totalSpent = orders.reduce(
+            (sum, o) => sum + Number(o.total || 0),
+            0
+        );
+
+        const mealsContributed = Math.floor(totalSpent / 1000);
+
+        // 📊 GROUP DATA BY DATE
+        const groupedOrders: Record<string, number> = {};
+        const groupedMeals: Record<string, number> = {};
+
+        orders.forEach(order => {
+            const date = new Date(order.created_at).toISOString().split('T')[0];
+
+            groupedOrders[date] = (groupedOrders[date] || 0) + 1;
+            groupedMeals[date] =
+                (groupedMeals[date] || 0) + Math.floor(Number(order.total || 0) / 1000);
+        });
+
+        const orderChart = Object.keys(groupedOrders).map(date => ({
+            date,
+            orders: groupedOrders[date],
+        }));
+
+        const mealsChart = Object.keys(groupedMeals).map(date => ({
+            date,
+            meals: groupedMeals[date],
+        }));
+
+        return {
+            totalOrders,
+            totalProducts,
+            mealsContributed,
+            orderChart,
+            mealsChart,
+        };
+
+    }, [orders, products]);
+
     return (
         <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
+            <div className="bg-black min-h-screen text-white">
+
+                <div className="flex flex-col gap-6 p-6">
+
+                    {/* 🔥 TOP STATS */}
+                    <div className="grid md:grid-cols-3 gap-6">
+
+                        <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
+                            <p className="text-gray-400 text-sm">Total Products</p>
+                            <h2 className="text-3xl font-bold mt-2">
+                                {stats.totalProducts}
+                            </h2>
+                        </div>
+
+                        <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
+                            <p className="text-gray-400 text-sm">Total Orders</p>
+                            <h2 className="text-3xl font-bold mt-2">
+                                {stats.totalOrders}
+                            </h2>
+                        </div>
+
+                        <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
+                            <p className="text-gray-400 text-sm">Meals Contributed</p>
+                            <h2 className="text-3xl font-bold mt-2 text-green-400">
+                                {stats.mealsContributed}
+                            </h2>
+                        </div>
+
                     </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
+                    {/* 🔥 CHARTS */}
+                    <div className="grid md:grid-cols-2 gap-6">
+
+                        {/* 📈 ORDERS TREND */}
+                        <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
+                            <h2 className="mb-4 font-semibold">Orders Over Time</h2>
+
+                            <ResponsiveContainer width="100%" height={300}>
+                                <LineChart data={stats.orderChart}>
+                                    <XAxis dataKey="date" stroke="#aaa" />
+                                    <YAxis stroke="#aaa" />
+                                    <Tooltip />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="orders"
+                                        stroke="#3b82f6"
+                                        strokeWidth={3}
+                                    />
+                                </LineChart>
+                            </ResponsiveContainer>
+                        </div>
+
+                        {/* 🍽 MEALS IMPACT */}
+                        <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">
+                            <h2 className="mb-4 font-semibold">
+                                Meals Contribution Trend
+                            </h2>
+
+                            <ResponsiveContainer width="100%" height={300}>
+                                <LineChart data={stats.mealsChart}>
+                                    <XAxis dataKey="date" stroke="#aaa" />
+                                    <YAxis stroke="#aaa" />
+                                    <Tooltip />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="meals"
+                                        stroke="#22c55e"
+                                        strokeWidth={3}
+                                    />
+                                </LineChart>
+                            </ResponsiveContainer>
+                        </div>
+
                     </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+
                 </div>
             </div>
         </>
     );
 }
-
-Dashboard.layout = {
-    breadcrumbs: [
-        {
-            title: 'Dashboard',
-            href: dashboard(),
-        },
-    ],
-};

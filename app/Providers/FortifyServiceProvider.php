@@ -26,12 +26,33 @@ class FortifyServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        $this->configureActions();
-        $this->configureViews();
-        $this->configureRateLimiting();
-    }
+public function boot(): void
+{
+    $this->configureRateLimiting();
+    $this->configureActions();
+
+  
+
+Fortify::loginView(function () {
+    return Inertia::render('auth/Login', [
+        'canResetPassword' => Features::enabled(Features::resetPasswords()),
+        'canRegister' => Features::enabled(Features::registration()),
+        'status' => session('status'),
+    ]);
+});
+
+    Fortify::registerView(function () {
+        return Inertia::render('auth/Register');
+    });
+
+    Fortify::redirects('login', function () {
+        if (auth()->user()->email === 'naashiknazar@gmail.com') {
+            return '/dashboard';
+        }
+
+        return '/user-dashboard';
+    });
+}
 
     /**
      * Configure Fortify actions.

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Schema;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,11 +23,18 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        Schema::defaultStringLength(191);
-        $this->configureDefaults();
-    }
+
+
+public function boot(): void
+{
+    Inertia::share([
+        'auth' => function () {
+            return [
+                'user' => auth()->user(),
+            ];
+        },
+    ]);
+}
 
     /**
      * Configure default behaviors for production-ready applications.
