@@ -18,10 +18,13 @@ class Order extends Model
     'notes',
     'payment',
     'total',
+    'status',
 ];
 
 public function items()
 {
     return $this->hasMany(OrderItem::class);
 }
+
+
 }

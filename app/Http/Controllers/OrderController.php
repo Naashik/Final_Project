@@ -20,47 +20,51 @@ class OrderController extends Controller
             'cart' => 'required|array',
         ]);
 
-        // ✅ ORDER NUMBER
         $orderNumber = 'ORD-' . strtoupper(Str::random(8));
+        $meals = floor($request->total / 3000);
 
-        // ✅ MEALS
-        $meals = floor($request->total / 1000);
-
-        // CREATE ORDER
         try {
-    $order = Order::create([
-        'order_number' => $orderNumber,
-        'name' => $request->name,
-        'phone' => $request->phone,
-        'email' => $request->email,
-        'address' => $request->address,
-        'city' => $request->city,
-        'postal' => $request->postal,
-        'notes' => $request->notes,
-        'payment' => $request->payment,
-        'total' => $request->total,
-        'meals_contributed' => $meals,
-    ]);
-} catch (\Exception $e) {
-    return response()->json([
-        'error' => $e->getMessage()
-    ], 500);
-}
-
-        // SAVE ITEMS
-        foreach ($request->cart as $item) {
-            OrderItem::create([
-                'order_id' => $order->id,
-                'name' => $item['name'],
-                'price' => $item['price'],
-                'qty' => $item['qty'],
+            $order = Order::create([
+                'order_number' => $orderNumber,
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'address' => $request->address,
+                'city' => $request->city,
+                'postal' => $request->postal,
+                'notes' => $request->notes,
+                'payment' => $request->payment,
+                'total' => $request->total,
+                'meals_contributed' => $meals,
+                'status' => 'Processing',
             ]);
-        }
 
-        return response()->json([
-            'success' => true,
-            'order_number' => $orderNumber,
-            'meals' => $meals,
-        ]);
+            foreach ($request->cart as $item) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'name' => $item['name'],
+                    'price' => $item['price'],
+                    'qty' => $item['qty'],
+                ]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'order_number' => $orderNumber,
+                'meals' => $meals,
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
+
+public function updateStatus(Request $request, Order $order)
+{
+    $order->update([
+        'status' => $request->status
+    ]);
+
+    return back();
+}
 }

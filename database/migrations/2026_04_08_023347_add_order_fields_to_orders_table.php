@@ -6,24 +6,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-    $table->string('order_number');
-    $table->integer('meals_contributed')->default(0);
-});
+
+            if (!Schema::hasColumn('orders', 'order_number')) {
+                $table->string('order_number');
+            }
+
+            if (!Schema::hasColumn('orders', 'meals_contributed')) {
+                $table->integer('meals_contributed')->default(0);
+            }
+
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            //
+
+            if (Schema::hasColumn('orders', 'order_number')) {
+                $table->dropColumn('order_number');
+            }
+
+            if (Schema::hasColumn('orders', 'meals_contributed')) {
+                $table->dropColumn('meals_contributed');
+            }
+
         });
     }
 };

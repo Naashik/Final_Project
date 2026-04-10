@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ContactController; // ✅ ADD THIS
 use App\Models\Product;
 
 /*
@@ -30,7 +31,6 @@ Route::get('/checkout', function () {
 Route::post('/orders', [OrderController::class, 'store'])
     ->name('orders.store');
 
-
 /*
 |--------------------------------------------------------------------------
 | USER ROUTES
@@ -46,7 +46,6 @@ Route::middleware(['auth'])->group(function () {
         ->name('orders');
 });
 
-
 /*
 |--------------------------------------------------------------------------
 | ADMIN ROUTES
@@ -55,14 +54,11 @@ Route::middleware(['auth'])->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
 
-    // ✅ Dashboard (FIXED - NO extra middleware)
+    // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    // =========================
-    // PRODUCTS CRUD
-    // =========================
-
+    // Products
     Route::get('/products', [ProductController::class, 'index'])
         ->name('products');
 
@@ -74,6 +70,37 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::delete('/products/{id}', [ProductController::class, 'destroy'])
         ->name('products.destroy');
+
+    // =========================
+    // MANAGE ORDERS
+    // =========================
+
+    Route::put('/admin/orders/update-status/{order}', [OrderController::class, 'updateStatus'])
+        ->name('admin.orders.update-status');
+
+    Route::get('/manage-orders', function () {
+        return Inertia::render('ManageOrders', [
+            'orders' => \App\Models\Order::with('items')->latest()->get()
+        ]);
+    })->name('admin.manage-orders');
+});
+
+/*
+|--------------------------------------------------------------------------
+| CONTACT PAGE
+|--------------------------------------------------------------------------
+*/
+
+// ✅ Show page
+Route::get('/contact', function () {
+    return Inertia::render('Contact');
+})->name('contact');
+
+// ✅ Handle form submission (ONLY ONE ROUTE)
+Route::post('/contact', [ContactController::class, 'send'])
+    ->name('contact.send');
+Route::get('/about', function () {
+    return Inertia::render('About');
 });
 
 require __DIR__ . '/settings.php';

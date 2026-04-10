@@ -3,8 +3,26 @@ import PublicLayout from "@/layouts/PublicLayout";
 import axios from "axios";
 import { Head } from "@inertiajs/react";
 
+interface CartItem {
+    id: number;
+    name: string;
+    price: number;
+    qty: number;
+}
+
+interface CheckoutForm {
+    name: string;
+    phone: string;
+    email: string;
+    address: string;
+    city: string;
+    postal: string;
+    notes: string;
+    payment: "cod" | "card";
+}
+
 export default function Checkout() {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [success, setSuccess] = useState(false);
   const [showCardModal, setShowCardModal] = useState(false);
   const [processing, setProcessing] = useState(false);
@@ -27,11 +45,11 @@ export default function Checkout() {
     cvv: "",
   });
 
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [orderNumber, setOrderNumber] = useState("");
 
   useEffect(() => {
-    const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");
     setCart(savedCart);
   }, []);
 
@@ -54,13 +72,13 @@ export default function Checkout() {
   const progress = Math.min((subtotal % MEAL_TARGET) / MEAL_TARGET * 100, 100);
 
   // INPUT HANDLER
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   // VALIDATION
   const validate = () => {
-    let e = {};
+    let e: Record<string, string> = {};
     if (!form.name.trim()) e.name = "Full name is required";
     if (!form.phone.trim()) e.phone = "Phone number is required";
     if (!form.email.trim()) e.email = "Email is required";
@@ -308,6 +326,17 @@ export default function Checkout() {
         >
           {form.payment === 'card' ? 'Pay & Place Order' : 'Confirm Order'}
         </button>
+
+
+        <p className="mt-3 text-sm text-center font-bold text-gray-700">
+  Note: If you want to track your order, sign up with the email used in your order.{" "}
+  <a
+    href="http://myapp.test/register"
+    className="text-blue-600 underline"
+  ><br/>
+    Sign up here
+  </a>
+</p>
       </div>
 
       {/* CARD MODAL */}
@@ -445,7 +474,15 @@ export default function Checkout() {
       >
         Back to Shop
       </button>
-
+   <p className="mt-3 text-sm text-center font-bold text-gray-700">
+  Note: If you want to track your order, sign up with the email used in your order.{" "}
+  <a
+    href="http://myapp.test/register"
+    className="text-blue-600 underline"
+  ><br/>
+    Sign up here
+  </a>
+</p>
     </div>
   </div>
 )}
@@ -453,4 +490,4 @@ export default function Checkout() {
   );
 }
 
-Checkout.layout = (page) => <PublicLayout>{page}</PublicLayout>;
+Checkout.layout = (page: React.ReactNode) => <PublicLayout>{page}</PublicLayout>;

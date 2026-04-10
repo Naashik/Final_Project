@@ -5,7 +5,8 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+
+const appName = import.meta.env.VITE_APP_NAME || 'KindPlate';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -14,6 +15,8 @@ createInertiaApp({
         case name === 'welcome':
         case name === 'Home':   // 👈 ADD THIS
          case name === 'Checkout': 
+         case name === 'Contact':
+            case name === 'About':
         case name.startsWith('public/'): // 👈 optional future
             return null;
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Head } from '@inertiajs/react'
 
 type Props = {
     orders: any[];
@@ -24,12 +25,10 @@ export default function UserDashboard({ orders }: Props) {
 
             const searchText = search.toLowerCase();
 
-            // 🔎 order fields
             const matchOrder =
                 order.order_number?.toLowerCase().includes(searchText) ||
                 order.name?.toLowerCase().includes(searchText);
 
-            // 🍔 FOOD ITEM SEARCH (FIXED PART)
             const matchItems =
                 order.items?.some((item: any) =>
                     item.name?.toLowerCase().includes(searchText)
@@ -39,7 +38,6 @@ export default function UserDashboard({ orders }: Props) {
                 ? (matchOrder || matchItems)
                 : true;
 
-            // 📅 DATE FILTER
             const orderDate = new Date(order.created_at);
             const from = fromDate ? new Date(fromDate) : null;
             const to = toDate ? new Date(toDate) : null;
@@ -53,18 +51,16 @@ export default function UserDashboard({ orders }: Props) {
 
     return (
         <div className="bg-black min-h-screen text-white p-6">
-
-            {/* HEADER (LEFT ALIGNED FIX) */}
+  <Head title="Orders" /> 
             <div className="max-w-6xl mx-auto">
 
                 <h1 className="text-3xl font-bold mb-6 text-left">
                     My Orders
                 </h1>
 
-                {/* FILTER SECTION (LEFT ALIGNED FIX) */}
+                {/* FILTER */}
                 <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 mb-6 space-y-4">
 
-                    {/* SEARCH */}
                     <input
                         type="text"
                         placeholder="Search order, name or food item..."
@@ -73,7 +69,6 @@ export default function UserDashboard({ orders }: Props) {
                         className="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 text-white outline-none"
                     />
 
-                    {/* DATE FILTER */}
                     <div className="grid md:grid-cols-2 gap-4">
 
                         <input
@@ -124,6 +119,11 @@ export default function UserDashboard({ orders }: Props) {
 
                                     <p className="text-sm text-gray-300">
                                         {order.name}
+                                    </p>
+
+                                    {/* ✅ STATUS ADDED HERE */}
+                                    <p className="text-sm text-yellow-400 font-semibold">
+                                        Status: {order.status}
                                     </p>
 
                                     <p className="text-sm text-gray-400 capitalize">

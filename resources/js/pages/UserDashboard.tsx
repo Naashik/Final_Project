@@ -75,6 +75,16 @@ export default function UserDashboard({ orders = [] }: Props) {
 
                 <h1 className="text-3xl font-bold mb-8">Dashboard</h1>
 
+                {/* 🔥 IMPACT MESSAGE */}
+                <div className="mt-6 mb-8 bg-green-900/20 border border-green-700 p-5 rounded-xl">
+                    <h2 className="font-semibold text-lg mb-2">
+                        Your Social Impact 🌍
+                    </h2>
+                    <p className="text-sm text-gray-300">
+                        You’ve contributed <strong>{totalMeals}</strong> meals to society.
+                        Every order makes a difference ❤️
+                    </p>
+                </div>
                 {/* ✅ TOP TILES */}
                 <div className="grid gap-6 md:grid-cols-3 mb-8">
 
@@ -152,16 +162,6 @@ export default function UserDashboard({ orders = [] }: Props) {
 
                 </div>
 
-                {/* 🔥 IMPACT MESSAGE */}
-                <div className="mt-6 bg-green-900/20 border border-green-700 p-5 rounded-xl">
-                    <h2 className="font-semibold text-lg mb-2">
-                        Your Social Impact 🌍
-                    </h2>
-                    <p className="text-sm text-gray-300">
-                        You’ve contributed <strong>{totalMeals}</strong> meals to society.
-                        Every order makes a difference ❤️
-                    </p>
-                </div>
 
             </div>
         </>
