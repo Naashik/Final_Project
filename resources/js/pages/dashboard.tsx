@@ -68,7 +68,7 @@ export default function Dashboard({ orders = [], products = [] }: Props) {
 
                 <div className="flex flex-col gap-6 p-6">
 
-                    {/* 🔥 TOP STATS */}
+                    {/* TOP STATS */}
                     <div className="grid md:grid-cols-3 gap-6">
 
                         <div className="bg-gray-900 p-6 rounded-xl border border-gray-800">

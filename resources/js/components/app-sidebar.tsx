@@ -31,6 +31,11 @@ const mainNavItems: NavItem[] = [
         href: '/manage-orders',
         icon: LayoutGrid,
     },
+     {
+        title: 'Reports',
+        href: '/reports',
+        icon: LayoutGrid,
+    },
 ];
 export function AppSidebar() {
     return (

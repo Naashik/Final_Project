@@ -121,7 +121,7 @@ export default function UserDashboard({ orders }: Props) {
                                         {order.name}
                                     </p>
 
-                                    {/* ✅ STATUS ADDED HERE */}
+                                    {/* STATUS ADDED HERE */}
                                     <p className="text-sm text-yellow-400 font-semibold">
                                         Status: {order.status}
                                     </p>

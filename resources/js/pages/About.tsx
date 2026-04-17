@@ -73,11 +73,11 @@ export default function About() {
           <h2 className="text-2xl font-semibold mb-4">Our Values</h2>
 
           <ul className="space-y-3 text-gray-700">
-            <li>❤️ Compassion for people in need</li>
-            <li>🍲 Healthy and quality food</li>
-            <li>🌍 Community-driven growth</li>
-            <li>🤝 Transparency in giving</li>
-            <li>💡 Innovation with purpose</li>
+            <li>Compassion for people in need</li>
+            <li>Healthy and quality food</li>
+            <li>Community-driven growth</li>
+            <li>Transparency in giving</li>
+            <li>Innovation with purpose</li>
           </ul>
         </div>
 

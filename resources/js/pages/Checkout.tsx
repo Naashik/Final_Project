@@ -119,12 +119,14 @@ export default function Checkout() {
   };
 
   // CARD PAYMENT
-  const handleCardPayment = async () => {
-    if (card.number !== "4242424242424242") {
-      alert("Use test card number 4242424242424242");
-      return;
-    }
+ const handleCardPayment = async () => {
+    // Strip spaces to get just the 16 digits
+    const cleanNumber = card.number.replace(/\s/g, "");
 
+    if (cleanNumber !== "4242424242424242") {
+        alert("Use test card number 4242 4242 4242 4242");
+        return;
+    }
     if (!card.expiry || !card.cvv) {
       alert("Fill all card details");
       return;
@@ -354,11 +356,19 @@ export default function Checkout() {
               </select>
 
               <input
-                placeholder="Card Number (Test: 4242...)"
-                className="w-full border p-3 rounded-lg"
-                maxLength={16}
-                onChange={(e) => setCard({ ...card, number: e.target.value })}
-              />
+    type="text"
+    placeholder="Card Number (4242 4242 4242 4242)"
+    className="w-full border p-3 rounded-lg"
+    maxLength={19} // 16 digits + 3 spaces
+    value={card.number} // Controls the input display
+    onChange={(e) => {
+        // Remove all non-digits first
+        const rawValue = e.target.value.replace(/\D/g, "");
+        // Add a space after every 4 digits
+        const formattedValue = rawValue.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+        setCard({ ...card, number: formattedValue });
+    }}
+/>
 
               <div className="grid grid-cols-2 gap-4">
                 <input
